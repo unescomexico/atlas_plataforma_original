@@ -31,7 +31,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" data-security-review="version-pinned"></script>
 
 <!-- App styles -->
-<link rel="stylesheet" href="styles.css?v=atlas-catalogo-busqueda-global-20261112">
+<link rel="stylesheet" href="styles.css?v=atlas-contribuir-20261201">
 </head>
 <body>
 
@@ -809,6 +809,17 @@
   </div>
 </div>
 
+<!-- Invitación a participar: espacio reservado al pie de la pantalla. -->
+<aside class="atlas-contribute-dock" id="atlas-contribute-dock" aria-label="Participación en el Atlas" hidden>
+  <div class="atlas-contribute-bubble">
+    <button class="atlas-contribute-link" id="atlas-contribute-link" type="button">
+      <span class="atlas-contribute-symbol" aria-hidden="true">+</span>
+      <span>Contribuye al Atlas <span aria-hidden="true">→</span></span>
+    </button>
+    <button class="atlas-contribute-close" id="atlas-contribute-close" type="button" aria-label="Cerrar invitación a contribuir">×</button>
+  </div>
+</aside>
+
 <div class="modal-overlay" id="modal-overlay">
   <div class="modal-card">
     <div class="modal-hero" id="modal-hero"></div>
@@ -855,7 +866,7 @@
 
 <!-- Scripts — NO atlas_data.js: los datos se leen desde los CSV -->
 <script src="atlas_info_embedded.js?v=atlas-normalizacion-20261110"></script>
-<script src="main.js?v=atlas-mapa-hallazgos-20261112"></script>
+<script src="main.js?v=atlas-contribuir-20261201"></script>
 <script src="map_drivers.js?v=atlas-carrusel-filtrado-20261112"></script>
 <script src="state_profile_modal.js?v=atlas-puntos-estatales-20261111"></script>
 <script src="pueblo_profile_modal.js?v=atlas-pueblos-comunidades-20261111"></script>

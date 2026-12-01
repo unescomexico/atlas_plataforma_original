@@ -7248,3 +7248,44 @@ button.atlas-legend-action:hover,button.atlas-legend-action:focus-visible {backg
 }
 #view-catalogo .catalog-no-results strong { display:block; margin-bottom: 6px; }
 #view-catalogo .catalog-no-results p { margin:0; color:var(--arena); line-height:1.5; }
+
+
+/* Invitación global a contribuir — espacio inferior independiente del mapa. */
+:root { --atlas-contribute-space: 0px; }
+body.atlas-contribute-visible { --atlas-contribute-space: calc(62px + env(safe-area-inset-bottom, 0px)); padding-bottom: var(--atlas-contribute-space); }
+.atlas-contribute-dock[hidden] { display: none !important; }
+.atlas-contribute-dock {
+  position: fixed; inset: auto 0 0; z-index: 1650;
+  display: flex; justify-content: flex-end; align-items: center;
+  height: var(--atlas-contribute-space);
+  padding: 7px max(14px, env(safe-area-inset-right, 0px)) calc(7px + env(safe-area-inset-bottom, 0px)) 14px;
+  background: var(--crema); border-top: 1px solid var(--border);
+}
+.atlas-contribute-bubble {
+  display: flex; align-items: center; gap: 3px; max-width: 100%;
+  background: var(--magenta); color: #fff; border-radius: 999px;
+  box-shadow: 0 3px 12px rgba(26,16,24,.18); padding: 2px 4px 2px 8px;
+}
+.atlas-contribute-link, .atlas-contribute-close {
+  border: 0; background: transparent; color: inherit; cursor: pointer;
+  font: 700 .82rem/1.2 var(--font-body); min-height: 44px; border-radius: 999px;
+}
+.atlas-contribute-link { display: flex; align-items: center; gap: 8px; padding: 0 8px 0 2px; text-align: left; }
+.atlas-contribute-symbol { display: grid; place-items: center; width: 28px; height: 28px; flex: none; border-radius: 50%; background: rgba(255,255,255,.18); font-size: 1.25rem; }
+.atlas-contribute-close { width: 44px; flex: none; font-size: 1.4rem; font-weight: 400; }
+.atlas-contribute-link:hover, .atlas-contribute-close:hover { background: rgba(255,255,255,.15); }
+.atlas-contribute-link:focus-visible, .atlas-contribute-close:focus-visible { outline: 2px solid var(--ocre); outline-offset: -3px; }
+body.atlas-intro-open .atlas-contribute-dock { visibility: hidden; }
+@media (min-width: 961px) {
+  body.atlas-contribute-visible #view-mapa.active {
+    height: calc(100vh - var(--chrome-h, 96px) - var(--atlas-contribute-space));
+    height: calc(100dvh - var(--chrome-h, 96px) - var(--atlas-contribute-space));
+    min-height: 0;
+  }
+}
+@media (max-width: 960px) {
+  body.atlas-contribute-visible #view-mapa .map-panel { min-height: 0; height: max(260px, calc(70dvh - var(--atlas-contribute-space))); }
+  .atlas-contribute-dock { padding-left: 8px; padding-right: max(8px, env(safe-area-inset-right, 0px)); }
+  .atlas-contribute-link { font-size: .79rem; }
+}
+@media print { .atlas-contribute-dock { display: none !important; } body.atlas-contribute-visible { padding-bottom: 0; } }

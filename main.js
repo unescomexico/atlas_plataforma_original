@@ -880,6 +880,30 @@ let galleryInitialized = false;
 let reporteInitialized = false;
 let alluvialInitialized = false;
 
+// Invitación global: reaparece al entrar en otra sección, sin cambiar la navegación.
+const contributeDock = document.getElementById('atlas-contribute-dock');
+function setContributeBubble(visible) {
+  if (!contributeDock) return;
+  contributeDock.hidden = !visible;
+  document.body.classList.toggle('atlas-contribute-visible', visible);
+  requestAnimationFrame(() => {
+    if (currentTab === 'mapa' && typeof map !== 'undefined' && map) {
+      map.invalidateSize({ animate: false, pan: false });
+    }
+  });
+}
+document.getElementById('atlas-contribute-close')?.addEventListener('click', () => {
+  setContributeBubble(false);
+});
+document.getElementById('atlas-contribute-link')?.addEventListener('click', () => {
+  const target = document.querySelector('.nav-tab[data-tab="contribuir"]');
+  target?.click();
+  setContributeBubble(false);
+  target?.focus({ preventScroll: true });
+  window.scrollTo(0, 0);
+});
+setContributeBubble(true);
+
 document.querySelectorAll('.nav-tab').forEach(tab => {
   tab.addEventListener('click', () => {
     const id = tab.dataset.tab;
@@ -891,6 +915,7 @@ document.querySelectorAll('.nav-tab').forEach(tab => {
     tab.classList.add('active');
     document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
     document.getElementById(`view-${id}`).classList.add('active');
+    setContributeBubble(true);
 
     if (id === 'mapa') {
       setTimeout(() => {
